@@ -109,14 +109,18 @@ export default function Home() {
             { icon: <SiCoreldraw />, name: "Corel Draw" },
             { icon: <SiCanva />, name: "Canva" }].map((tool, i) => (
             <motion.div
-              key={i}
-              variants={item}
-              whileHover={{ scale: 1.1, rotate: 2 }}
-              className="flex flex-col items-center bg-neutral-900 rounded-xl p-4 sm:p-6 md:p-6 shadow-lg"
-            >
-              <div className="text-3xl sm:text-4xl md:text-4xl text-green-400">{tool.icon}</div>
-              <p className="mt-2 sm:mt-3 md:mt-3 text-sm sm:text-base md:text-base">{tool.name}</p>
-            </motion.div>
+  key={i}
+  variants={{
+    hidden: { opacity: 0, y: 30 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: "easeOut" } },
+  }}
+  whileHover={{ scale: 1.1, rotate: 2 }}
+  className="flex flex-col items-center bg-neutral-900 rounded-xl p-4 sm:p-6 md:p-6 shadow-lg"
+>
+  <div className="text-3xl sm:text-4xl md:text-4xl text-green-400">{tool.icon}</div>
+  <p className="mt-2 sm:mt-3 md:mt-3 text-sm sm:text-base md:text-base">{tool.name}</p>
+</motion.div>
+
           ))}
         </motion.div>
       </section>
