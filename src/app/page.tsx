@@ -1,9 +1,10 @@
 // app/page.jsx
 "use client";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { FaInstagram, FaGithub, FaEnvelope, FaBehance } from "react-icons/fa";
+import { FaInstagram, FaEnvelope, FaBehance } from "react-icons/fa";
 import { SiAdobephotoshop, SiAdobeillustrator, SiCoreldraw, SiCanva } from "react-icons/si";
 import { useRef } from "react";
+import Image from "next/image";
 
 export default function Home() {
   const ref = useRef(null);
@@ -52,7 +53,7 @@ export default function Home() {
           transition={{ delay: 0.1, duration: 0.4, ease: "easeOut" }}
           className="mt-4 text-neutral-300 relative z-10 text-base sm:text-lg md:text-xl"
         >
-          Hi, I'm Robby Fabian / Mikoo Katsunagi, I'm a graphic designer from Indonesia.
+          {`Hi, I'm Robby Fabian / Mikoo Katsunagi, I'm a graphic designer from Indonesia.`}
         </motion.p>
 
         <motion.div
@@ -79,11 +80,9 @@ export default function Home() {
           viewport={{ once: true }}
           className="text-neutral-300 leading-relaxed text-sm sm:text-base md:text-lg"
         >
-          Hello, my name is <span className="text-green-400 font-semibold">Robby Fabian</span>. 
-          I am a passionate Graphic Designer from Indonesia. I specialize in sports-themed and 
-          minimalistic designs, with over 3 years of experience in creating engaging visual content 
-          for social media and branding. My focus is on delivering impactful, modern, and visually 
-          attractive works.
+          {`Hello, my name is `}
+          <span className="text-green-400 font-semibold">Robby Fabian</span>
+          {`. I am a passionate Graphic Designer from Indonesia. I specialize in sports-themed and minimalistic designs, with over 3 years of experience in creating engaging visual content for social media and branding. My focus is on delivering impactful, modern, and visually attractive works.`}
         </motion.p>
       </section>
 
@@ -145,9 +144,11 @@ export default function Home() {
               whileTap={{ scale: 0.98 }}
               className="relative overflow-hidden rounded-xl shadow-lg"
             >
-              <img
+              <Image
                 src={item.img}
                 alt={item.title}
+                width={500}
+                height={300}
                 className="w-full h-auto object-cover rounded-xl"
               />
               <motion.div
